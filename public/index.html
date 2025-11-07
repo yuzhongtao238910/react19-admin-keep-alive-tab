@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Vite + React</title>
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+            }
+        </style>
+    </head>
+
+    <body>
+        <div id="root"></div>
+        <!-- <script type="text/javascript">
+    const encryptorIcon = '<?xml version="1.0" standalone="no"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg class="icon-encryptor" width="16px" height="16.00px" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg"><path fill="#e0620d" d="M221.041778 915.057778a79.104 79.104 0 0 1-78.848-78.848V520.817778a79.018667 79.018667 0 0 1 78.848-78.762667h50.830222v-96.711111a231.537778 231.537778 0 0 1 463.047111 0h-57.400889a174.165333 174.165333 0 1 0-348.302222 0v96.711111h475.904a78.563556 78.563556 0 0 1 78.819556 78.762667V836.266667a80.270222 80.270222 0 0 1-79.644445 78.848z m-21.560889-394.24V836.266667a21.589333 21.589333 0 0 0 21.560889 21.475555h584.106666a21.532444 21.532444 0 0 0 21.475556-21.475555V520.817778a21.532444 21.532444 0 0 0-21.475556-21.475556H221.041778a21.589333 21.589333 0 0 0-21.560889 21.475556z m272.355555 186.396444v-78.108444a37.774222 37.774222 0 0 1 38.058667-37.973334 37.290667 37.290667 0 0 1 37.973333 37.973334v78.848a38.599111 38.599111 0 0 1-37.973333 37.233778 37.831111 37.831111 0 0 1-38.030222-37.973334z" /></svg>'
+
+    // _--_5CbXP4B75_--_二零二*****_--_
+    const matchRegex = /_--_(.*?)_--_(.*?)_--_/
+
+    const matchAllRegex = /_--_(.*?)_--_(.*?)_--_/g
+
+    const matcAllhEncryIdRegex = /_--_(\w{9})_--_/g
+
+    const matchEncryIdRegex = /_--_(\w{9})_--_/
+
+    const splitStr = '_--_'
+
+    function containsEncryptorNumber(str) {
+      return str ? str.match(matchRegex) !== null : false
+    }
+
+
+
+    function adjustAsterisks(shouldShort, inputString) {
+      // 使用正则表达式匹配连续的六个或更多星号，并将它们替换为五个星号
+      return shouldShort ? inputString.replace(/\*{8,}/g, '*****') : inputString;
+    }
+
+
+    const shouldShortStrValue = () => {
+      const { hostname, href } = window?.location || ''
+      if (href.indexOf('coupon.edianzu.cn/wap') > -1 || href.indexOf('coupon-app.edianzu.cn/wap') > -1) { // 优惠券移动端
+        return true
+      }
+      if (hostname.indexOf('coupon.edianzu.cn') > -1 || hostname.indexOf('coupon-app.edianzu.cn') > -1) { // 优惠券系统
+        return true
+      }
+      return false
+    }
+
+
+    function replaceEncryptorNode(node, openCache) {
+      node.innerHTML =
+        node.innerText.replace(matchAllRegex, (match, encryptor, str) => {
+          let cacheValue = null
+          return `<span data-encryptor-id="${encryptor}" data-encryptor-flag=false style="position:relative;display: inline-flex;align-items: center;white-space:nowrap;width: 100%;">
+                    <span class="encryptor-${encryptor}" style="white-space:wrap;max-width:calc(100% - 16px);overflow-wrap: break-word;word-break: break-all;">${cacheValue ? cacheValue : adjustAsterisks(shouldShortStrValue(), str)}</span>
+                    <i style="width: 16px;height: 16px;display: inline-block; cursor: pointer;" onclick="encryptorPhoneClick(event)">
+                        ${cacheValue ? '' : encryptorIcon}
+                    </i>
+                </span>`
+        })
+    }
+
+
+
+
+
+    // 选择需要观察变动的节点
+    const targetNode = document.getElementById("some-id");
+
+    // 观察器的配置（需要观察什么变动）
+    const config = { attributes: true, childList: true, subtree: true };
+
+    // 当观察到变动时执行的回调函数
+    const callback = function (mutationsList, observer) {
+
+      console.log(mutationsList, 88888)
+      // Use traditional 'for loops' for IE 11
+      for (let mutation of mutationsList) {
+        console.log(mutation, 288)
+        if (mutation.type === "childList") {
+
+          mutation.addedNodes.forEach((_item) => {
+            const item = _item
+            if (item.nodeType === 3) {
+              console.log(item.wholeText, 78)
+            }
+            if (item.textContent && containsEncryptorNumber(item.innerText)) {
+
+              replaceEncryptorNode(item)
+            }
+          })
+
+
+          console.log("A child node has been added or removed.");
+        } else if (mutation.type === "attributes") {
+          console.log("The " + mutation.attributeName + " attribute was modified.");
+        }
+      }
+    };
+
+    // 创建一个观察器实例并传入回调函数
+    const observer = new MutationObserver(callback);
+
+    // 以上述配置开始观察目标节点
+    // setTimeout(() => {
+    observer.observe(window.document.documentElement, config);
+    // })
+
+
+    // 之后，可停止观察
+    // observer.disconnect();
+
+
+    setTimeout(() => {
+      const div = document.createElement("h2")
+      div.innerText = "_--_5CbXP4B75_--_二零二*****_--_"
+
+      root.appendChild(div)
+    }, 1000)
+
+
+
+
+    async function mockFetch(encryptorId) {
+      // try {
+      //     let _fetch = null
+      //     try {
+      //         _fetch = window.parent.parent.fetch
+      //     } catch (error) {
+      //         _fetch = window.fetch
+      //     }
+      //     const response = await _fetch(`${postUrl}/data/decry?key=${encryptorId}&menuName=${encodeURIComponent(getMenuName())}&frontUrl=${encodeURIComponent(decryptionWindow.location.href)}`, {
+      //         mode: "cors",
+      //         credentials: "include",
+      //     });
+      //     if (!response.ok) {
+      //         throw new Error('网络请求错误，状态码：' + response.status);
+      //     }
+      //     const data = await response.json();
+      //     return data; // 直接返回解析后的数据
+      // } catch (error) {
+      //     console.error('解密请求失败：', error);
+      //     throw error; // 抛出错误，而不是reject({})，这样调用者可以更好地处理异常
+      // }
+    }
+
+
+
+    function createFetchEncryptor(encryptorId) {
+      const cache = {}; // 缓存现在存储的是Promise对象
+
+      return async function fetchEncryptor(encryptorId) {
+        // 检查缓存中是否已有该id的Promise（无论是已解决还是待解决的）
+        if (!!cache[encryptorId]) {
+          console.log('Using cache or waiting for existing fetch for', encryptorId);
+          return cache[encryptorId];
+        }
+
+        // 注意：这里我们将请求的Promise存入缓存，而不是请求的结果
+        const promise = mockFetch(encryptorId)
+          .then(result => {
+            // 请求成功，可以选择在这里移除缓存条目，或者保留结果以避免未来的请求
+            // cache[encryptorId] = Promise.resolve(result); // 如果你希望保留结果
+            return result;
+          })
+          .catch(error => {
+            // 请求失败，移除缓存条目，以便未来的请求可以重试
+            delete cache[encryptorId];
+            throw error;
+          });
+
+        // 将Promise存入缓存
+        cache[encryptorId] = promise;
+
+        return promise;
+      };
+    }
+
+
+    window.encryptorPhoneClick = async function (e) {
+      e.preventDefault()
+      e.stopPropagation()
+      const node = e.currentTarget
+      const parentNode = node.parentNode
+      const ivuTable = e.target.closest('.ivu-table')
+      const tr = e.target.closest('tr') // 针对以iview的表格，需要解析fixed对应行数的隐藏元素
+      const encryptorId = parentNode.dataset.encryptorId
+      const data = {
+        code: 200,
+        data: "2025"
+      }
+      if (data.code === 200) {
+        node.remove()
+        parentNode.innerHTML = data.data
+      }
+    }
+
+  </script> -->
+    </body>
+</html>
