@@ -228,6 +228,7 @@ function App() {
                     <div
                         style={{
                             minHeight: 360,
+                            padding: "12px",
                             background: "#fff",
                             borderRadius: borderRadiusLG,
                             minHeight: "100%",

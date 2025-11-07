@@ -101,6 +101,28 @@ const router = createBrowserRouter([
                                     },
                                 ],
                             },
+                            {
+                                path: "/order",
+                                id: 7,
+                                name: "订单管理",
+                                children: [
+                                    {
+                                        path: "/order-manage",
+                                        name: "订单管理",
+                                        id: "8",
+                                    },
+                                    {
+                                        path: "/express-status",
+                                        name: "快递状态",
+                                        id: "9",
+                                    },
+                                    {
+                                        path: "",
+                                        name: "订单退款&扣款",
+                                        id: "10"
+                                    }
+                                ]
+                            }
                         ],
                         user: "zhongtao",
                     });
@@ -159,6 +181,51 @@ const router = createBrowserRouter([
                     },
                 ],
             },
+            {
+                path: "order",
+                element: <Outlet></Outlet>,
+                children: [
+                    {
+                        // 订单管理
+                        path: "order-manage",
+                        element: (
+                            <Suspense fallback={<LoadingNode></LoadingNode>}>
+                                <CustomerSearchPage></CustomerSearchPage>
+                            </Suspense>
+                        ),
+                    },
+                    {
+                        //  快递状态
+                        path: "express-status",
+                        element: (
+                            <Suspense fallback={<LoadingNode></LoadingNode>}>
+                                <GroupManagePage></GroupManagePage>
+                            </Suspense>
+                        ),
+                    },
+                    {
+                        // 订单退款&扣款
+                    },
+                    {
+                        // 调拨管理
+                    },
+                    {
+                        //  在租升配服务单
+                    },
+                    {
+                        //  转融租管理
+                    },
+                    {
+                        //  设备买断管理
+                    },
+                    {
+                        //  设备买断记录
+                    },
+                    {
+                        //  设备转N年付管理
+                    }
+                ],
+            }
         ],
     },
 ]);
