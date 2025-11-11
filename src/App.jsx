@@ -147,6 +147,8 @@ function App() {
 
     const onSelect = ({ item, key, keyPath }) => {
         setStateSelectedKeys([key]);
+        const last = keyPath.at(-1)
+        setStateOpenKeys([last]);
         if (items.find((it) => it.key.includes(key))) {
         } else {
             const currentItem = flatMenu.find((item) => item.path === key);
@@ -162,6 +164,7 @@ function App() {
     };
 
     const onOpenChange = (keys) => {
+        console.log(keys, 166)
         setStateOpenKeys(keys);
     };
 
@@ -172,21 +175,29 @@ function App() {
                 collapsible
                 collapsed={collapsed}
                 theme="light"
+                style={{
+                    height: "100vh",
+                    overflow: "auto",
+                    scrollBehavior: "smooth"
+                }}
             >
                 <div className="demo-logo-vertical">
                     <div className="logo"></div>
                     <span>易点云CMS系统</span>
                 </div>
-                <Menu
-                    theme="light"
-                    mode="inline"
-                    inlineIndent={12}
-                    items={itemsMenus}
-                    openKeys={stateOpenKeys}
-                    selectedKeys={stateSelectedKeys}
-                    onOpenChange={onOpenChange}
-                    onSelect={onSelect}
-                />
+                <div className="menu-sider">
+                    <Menu
+                        theme="light"
+                        mode="inline"
+                        inlineIndent={12}
+                        items={itemsMenus}
+                        openKeys={stateOpenKeys}
+                        selectedKeys={stateSelectedKeys}
+                        onOpenChange={onOpenChange}
+                        onSelect={onSelect}
+                    />
+                </div>
+
             </Sider>
             <Layout>
                 <Header
@@ -206,16 +217,19 @@ function App() {
                             justifyContent: "space-between",
                         }}
                     >
-                        <Tabs
-                            type="editable-card"
-                            onChange={onChange}
-                            hideAdd={true}
-                            activeKey={activeKey}
-                            onEdit={onEdit}
-                            items={items}
-                            tabBarGutter={4}
-                            tabBarStyle={{ margin: 0 }}
-                        />
+                        <div style={{ width: "80%" }}>
+                            <Tabs
+                                type="editable-card"
+                                onChange={onChange}
+                                hideAdd={true}
+                                activeKey={activeKey}
+                                onEdit={onEdit}
+                                items={items}
+                                tabBarGutter={4}
+                                tabBarStyle={{ margin: 0 }}
+                            />
+                        </div>
+
                         <div style={{ textAlign: "center" }}>zhongtao</div>
                     </div>
                 </Header>
