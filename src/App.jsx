@@ -10,6 +10,7 @@ import {
     Tag,
     Tabs,
     message,
+    Spin,
 } from "antd";
 import {
     Outlet,
@@ -218,16 +219,22 @@ function App() {
                         }}
                     >
                         <div style={{ width: "80%" }}>
-                            <Tabs
-                                type="editable-card"
-                                onChange={onChange}
-                                hideAdd={true}
-                                activeKey={activeKey}
-                                onEdit={onEdit}
-                                items={items}
-                                tabBarGutter={4}
-                                tabBarStyle={{ margin: 0 }}
-                            />
+                            {
+                                items.length ? (
+                                    <Tabs
+                                        type="editable-card"
+                                        onChange={onChange}
+                                        hideAdd={true}
+                                        activeKey={activeKey}
+                                        onEdit={onEdit}
+                                        items={items}
+                                        tabBarGutter={4}
+                                        tabBarStyle={{ margin: 0 }}
+                                    />
+                                ) : (
+                                    <></>
+                                )
+                            }
                         </div>
 
                         <div style={{ textAlign: "center" }}>zhongtao</div>
